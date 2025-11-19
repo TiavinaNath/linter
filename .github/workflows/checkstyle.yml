@@ -25,9 +25,9 @@ jobs:
         run: |
           curl -L -o checkstyle.jar https://github.com/checkstyle/checkstyle/releases/download/checkstyle-10.21.0/checkstyle-10.21.0-all.jar
 
-      - name: Download Sun Checks config
+      - name: Download Google Checks config
         run: |
-          curl -L -o sun_checks.xml https://raw.githubusercontent.com/checkstyle/checkstyle/master/src/main/resources/sun_checks.xml
+          curl -L -o google_checks.xml https://raw.githubusercontent.com/checkstyle/checkstyle/checkstyle-10.21.0/src/main/resources/google_checks.xml
 
       - name: List Java files found
         run: |
@@ -41,4 +41,4 @@ jobs:
             exit 0
           fi
           echo "Running Checkstyle on: $files"
-          java -jar checkstyle.jar -c sun_checks.xml $files
+          java -jar checkstyle.jar -c google_checks.xml $files
